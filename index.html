@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Bill Template - PPTX Ready</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .controls button {
+            padding: 10px 20px;
+            margin: 0 5px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .controls button:hover {
+            background-color: #0056b3;
+        }
+        
+        .bill-container {
+            width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border: 2px solid #000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 15px;
+        }
+        
+        .company-info {
+            width: 50%;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        .company-info strong {
+            font-size: 14px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .bill-details {
+            width: 50%;
+            text-align: right;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+        
+        .bill-details strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .bill-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 10px;
+            font-size: 12px;
+        }
+        
+        .meta-left, .meta-right {
+            width: 48%;
+        }
+        
+        .meta-right {
+            text-align: right;
+        }
+        
+        .editable {
+            border: 1px dotted #ccc;
+            padding: 2px 4px;
+            min-width: 100px;
+            display: inline-block;
+            background-color: #fffef0;
+            cursor: text;
+        }
+        
+        .editable:focus {
+            outline: 2px solid #007bff;
+            background-color: #fff;
+        }
+        
+        .table-section {
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+        
+        thead {
+            background-color: #f0f0f0;
+        }
+        
+        th {
+            border: 1px solid #000;
+            padding: 10px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        td {
+            border: 1px solid #000;
+            padding: 12px 10px;
+            font-size: 12px;
+        }
+        
+        .item-row {
+            height: 40px;
+        }
+        
+        .text-right {
+            text-align: right;
+        }
+        
+        .empty-row {
+            height: 30px;
+        }
+        
+        .total-row {
+            font-weight: bold;
+            background-color: #f9f9f9;
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+        
+        .footer-left, .footer-right {
+            width: 48%;
+        }
+        
+        .footer-right {
+            text-align: right;
+        }
+        
+        .footer-left strong, .footer-right strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #000;
+            width: 150px;
+            margin-top: 30px;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .bill-container {
+                box-shadow: none;
+                width: 100%;
+            }
+            .controls {
+                display: none;
+            }
+            .editable {
+                border: none;
+                background-color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button onclick="window.print()">🖨️ Print / Save as PDF</button>
+        <button onclick="downloadHTML()">⬇️ Download HTML</button>
+        <button onclick="clearForm()">🔄 Clear All</button>
+    </div>
+    
+    <div class="bill-container">
+        <!-- Header Section -->
+        <div class="header-info">
+            <div class="company-info">
+                <strong>ROYALMAX</strong>
+                <div style="display: block; margin: 5px 0;">CALICUT</div>
+                <div style="display: block;">KOZHIKODE , KERALA</div>
+                <div style="display: block;">673021</div>
+                <br>
+                Phone: <span class="editable" contenteditable="true">+91 9037135820</span>
+            </div>
+            <div class="bill-details">
+                <strong>INVOICE</strong>
+                <div style="margin-top: 15px;">
+                    Bill No: <span class="editable" contenteditable="true">_______________</span><br>
+                    Date: <span class="editable" contenteditable="true">_______________</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bill Metadata -->
+        <div class="bill-meta">
+            <div class="meta-left">
+                <strong style="margin-bottom: 8px;">BILL TO:</strong><br>
+                Customer Name: <span class="editable" contenteditable="true">_________________</span><br>
+                Address: <span class="editable" contenteditable="true">_________________</span><br>
+                City: <span class="editable" contenteditable="true">_________________</span>
+            </div>
+        </div>
+        
+        <!-- Items Table -->
+        <div class="table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">S.NO</th>
+                        <th style="width: 42%;">DESCRIPTION</th>
+                        <th style="width: 15%;">DATE</th>
+                        <th style="width: 12%;">QTY</th>
+                        <th style="width: 12%;">AMOUNT</th>
+                        <th style="width: 11%;">TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="item-row">
+                        <td>1</td>
+                        <td contenteditable="true"></td>
+                        <td contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                    </tr>
+                    <tr class="item-row">
+                        <td>2</td>
+                        <td contenteditable="true"></td>
+                        <td contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                    </tr>
+                    <tr class="item-row">
+                        <td>3</td>
+                        <td contenteditable="true"></td>
+                        <td contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                    </tr>
+                    <tr class="item-row">
+                        <td>4</td>
+                        <td contenteditable="true"></td>
+                        <td contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                    </tr>
+                    <tr class="item-row">
+                        <td>5</td>
+                        <td contenteditable="true"></td>
+                        <td contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                        <td class="text-right" contenteditable="true"></td>
+                    </tr>
+                    <tr class="empty-row">
+                        <td colspan="6"></td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="5" style="text-align: right; padding-right: 10px;">TOTAL</td>
+                        <td class="text-right">₹ <span class="editable" contenteditable="true">_____________</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Footer Section -->
+        <div class="footer-info">
+            <div class="footer-left">
+                <strong>BANK DETAILS:</strong>
+                Account Holder: <span class="editable" contenteditable="true">MUHAMMED SHAFI K </span><br>
+                Bank Name: <span class="editable" contenteditable="true">KOTAK BANK </span><br>
+                Branch: <span class="editable" contenteditable="true">KOZHIKODE (CALICUT)</span><br>
+                Account Number: <span class="editable" contenteditable="true">5550566860</span><br>
+                IFSC Code: <span class="editable" contenteditable="true">KKBK0009299</span>
+            </div>
+            <div class="footer-right">
+                <strong>SIGNATURE:</strong>
+                <div class="signature-line"></div>
+                <div style="font-size: 10px; margin-top: 5px;">
+                    <span class="editable" contenteditable="true">Authorized Person</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function downloadHTML() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Invoice_Bill_Template.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        function clearForm() {
+            if (confirm('Are you sure you want to clear all entries?')) {
+                document.querySelectorAll('[contenteditable="true"]').forEach(element => {
+                    if (!element.querySelector('strong')) {
+                        element.textContent = '';
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
