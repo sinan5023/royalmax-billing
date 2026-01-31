@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice Bill Template - PPTX Ready</title>
+    <title>Invoice Bill Template - Responsive</title>
     <style>
         * {
             margin: 0;
@@ -13,24 +13,29 @@
         
         body {
             font-family: Arial, sans-serif;
-            padding: 20px;
+            padding: 10px;
             background-color: #f5f5f5;
         }
         
         .controls {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
         }
         
         .controls button {
-            padding: 10px 20px;
-            margin: 0 5px;
+            padding: 10px 16px;
             background-color: #007bff;
             color: white;
             border: none;
             border-radius: 4px;
             cursor: pointer;
             font-size: 14px;
+            min-width: 140px;
+            flex: 0 1 auto;
         }
         
         .controls button:hover {
@@ -38,24 +43,27 @@
         }
         
         .bill-container {
-            width: 900px;
+            width: 100%;
+            max-width: 900px;
             margin: 0 auto;
             background-color: white;
-            padding: 30px;
+            padding: 20px;
             border: 2px solid #000;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
         .header-info {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             margin-bottom: 20px;
             border-bottom: 2px solid #000;
             padding-bottom: 15px;
+            gap: 15px;
         }
         
         .company-info {
-            width: 50%;
+            flex: 1 1 250px;
             font-size: 12px;
             line-height: 1.6;
         }
@@ -67,7 +75,7 @@
         }
         
         .bill-details {
-            width: 50%;
+            flex: 1 1 250px;
             text-align: right;
             font-size: 12px;
             line-height: 1.8;
@@ -81,15 +89,17 @@
         
         .bill-meta {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             margin-bottom: 15px;
             border-bottom: 1px solid #000;
             padding-bottom: 10px;
             font-size: 12px;
+            gap: 10px;
         }
         
         .meta-left, .meta-right {
-            width: 48%;
+            flex: 1 1 250px;
         }
         
         .meta-right {
@@ -99,10 +109,11 @@
         .editable {
             border: 1px dotted #ccc;
             padding: 2px 4px;
-            min-width: 100px;
+            min-width: 80px;
             display: inline-block;
             background-color: #fffef0;
             cursor: text;
+            word-wrap: break-word;
         }
         
         .editable:focus {
@@ -112,12 +123,14 @@
         
         .table-section {
             margin: 20px 0;
+            overflow-x: auto;
         }
         
         table {
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 10px;
+            min-width: 600px;
         }
         
         thead {
@@ -126,20 +139,21 @@
         
         th {
             border: 1px solid #000;
-            padding: 10px;
+            padding: 10px 5px;
             text-align: left;
             font-weight: bold;
-            font-size: 12px;
+            font-size: 11px;
         }
         
         td {
             border: 1px solid #000;
-            padding: 12px 10px;
-            font-size: 12px;
+            padding: 10px 5px;
+            font-size: 11px;
+            word-wrap: break-word;
         }
         
         .item-row {
-            height: 40px;
+            min-height: 40px;
         }
         
         .text-right {
@@ -157,14 +171,16 @@
         
         .footer-info {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             margin-top: 20px;
             font-size: 11px;
             line-height: 1.6;
+            gap: 20px;
         }
         
         .footer-left, .footer-right {
-            width: 48%;
+            flex: 1 1 250px;
         }
         
         .footer-right {
@@ -181,23 +197,138 @@
             border-top: 1px solid #000;
             width: 150px;
             margin-top: 30px;
+            margin-left: auto;
         }
         
+        /* Mobile Responsive - Smartphones (Portrait) */
+        @media only screen and (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+            
+            .bill-container {
+                padding: 15px;
+                border-width: 1px;
+            }
+            
+            .controls button {
+                font-size: 12px;
+                padding: 8px 12px;
+                min-width: 100px;
+            }
+            
+            .header-info {
+                flex-direction: column;
+            }
+            
+            .bill-details {
+                text-align: left;
+                margin-top: 10px;
+            }
+            
+            .bill-details strong {
+                font-size: 14px;
+            }
+            
+            .bill-meta {
+                flex-direction: column;
+            }
+            
+            .meta-right {
+                text-align: left;
+                margin-top: 10px;
+            }
+            
+            .table-section {
+                overflow-x: scroll;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            table {
+                font-size: 10px;
+                min-width: 550px;
+            }
+            
+            th, td {
+                padding: 6px 3px;
+                font-size: 9px;
+            }
+            
+            .footer-info {
+                flex-direction: column;
+            }
+            
+            .footer-right {
+                text-align: left;
+                margin-top: 15px;
+            }
+            
+            .signature-line {
+                margin-left: 0;
+            }
+            
+            .editable {
+                min-width: 60px;
+                font-size: 11px;
+            }
+        }
+        
+        /* Tablet - Portrait */
+        @media only screen and (min-width: 601px) and (max-width: 768px) {
+            .bill-container {
+                padding: 20px;
+            }
+            
+            .company-info, .bill-details {
+                font-size: 11px;
+            }
+            
+            th, td {
+                padding: 8px 4px;
+                font-size: 10px;
+            }
+            
+            .footer-info {
+                font-size: 10px;
+            }
+        }
+        
+        /* Tablet - Landscape and Small Desktops */
+        @media only screen and (min-width: 769px) and (max-width: 1024px) {
+            .bill-container {
+                padding: 25px;
+            }
+        }
+        
+        /* Print Styles */
         @media print {
             body {
                 background-color: white;
                 padding: 0;
             }
+            
             .bill-container {
                 box-shadow: none;
                 width: 100%;
+                border: 1px solid #000;
+                max-width: none;
             }
+            
             .controls {
                 display: none;
             }
+            
             .editable {
                 border: none;
                 background-color: white;
+            }
+            
+            table {
+                page-break-inside: avoid;
+            }
+            
+            .item-row {
+                page-break-inside: avoid;
             }
         }
     </style>
@@ -331,7 +462,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'Invoice_Bill_Template.html';
+            a.download = 'Invoice_Bill_Template_Responsive.html';
             a.click();
             URL.revokeObjectURL(url);
         }
